@@ -74,9 +74,6 @@ with st.container(border=True):
                 st.warning("Tempat wisata tidak ditemukan.")
 
 st.image("Homeimage.jpg", use_container_width=True)
-
-st.write("")
-
 st.header("Kategori")
 col4, col5, col6, col7, col8 = st.columns(5)
 kategori_dipilih = None

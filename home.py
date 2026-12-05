@@ -97,7 +97,6 @@ with col8:
         kategori_dipilih = "Others"
 
 if kategori_dipilih:
-    st.subheader(f"kategori_dipilih")
     hasil_kategori = [
         item for item in data_destinasi 
         if kategori_dipilih.lower() in item["kategori"].lower()
@@ -105,18 +104,11 @@ if kategori_dipilih:
 
     if hasil_kategori:
         for tempat in hasil_kategori:
-            st.image(tempat["gambar"], caption=f"{tempat["nama"]} | {tempat["rating"]}")
+            st.image(tempat["gambar"], caption=f"{tempat["nama"]} | {tempat["rating"]}",width=300)
     else:
         st.info(f"Belum ada data wisata untuk kategori {kategori_dipilih}.")
-                    
-st.write()
-
-judul_col, lainnya_col = st.columns([4, 1])
-with judul_col:
-    st.subheader("Paling Populer")
-with lainnya_col:
-    klik_lihat = st.button("Lihat Lainnya", use_container_width=True)
-
+        
+judul_col= st.subheader("Paling Populer",teks_alignment="center")
 pop1, pop2, pop3 = st.columns(3)
 
 with pop1:
@@ -137,7 +129,8 @@ with pop3:
         st.image("Eiffel.jpg", use_container_width=True)
         st.markdown("**Menara Eiffel**")
         st.caption("Mulai dari Rp 90.000")
-
+        
+klik_lihat = st.button("Lihat Lainnya", use_container_width=True)
 if klik_lihat:
     pop4, pop5, pop6= st.columns(3)
 
